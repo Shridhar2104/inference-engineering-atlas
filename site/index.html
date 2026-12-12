@@ -49,14 +49,173 @@ a.card:hover{border-color:#2f4466;transform:translateY(-2px)}
 .tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.tr a h4{font-size:16px;margin-bottom:6px}.tr a p{font-size:14px;color:#b7c3dc}
 footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--mut);font-size:14px}footer a{color:var(--tx)}
 @media(max-width:760px){.feat{grid-template-columns:1fr}.feat .t{padding:0 22px 24px}.layer{grid-template-columns:1fr}nav .links{display:none}}
+
+/* ---------- v2: interactive layer ---------- */
+::selection{background:rgba(111,216,255,.3)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .1s linear}
+nav .links a.act{color:var(--tx)}
+.kbtn{font:inherit;font-size:13px;color:var(--mut);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:6px 8px 6px 11px;margin-left:22px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,color .2s}
+.kbtn:hover{border-color:var(--acc);color:var(--tx)}
+kbd{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f1828;border:1px solid #22314a;border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:#c6d2ea}
+.navr{display:flex;align-items:center}
+
+.hero{padding:64px 0 72px;isolation:isolate}
+.hero:before{z-index:-1}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero>.wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:44px;align-items:center;max-width:1240px}
+.hero h1{font-size:clamp(36px,4.4vw,56px)}
+.hero .lead{font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:34px;margin-top:36px}.stats div{font-size:13px;line-height:1.35}
+.try{margin-top:26px;font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:10px}
+.try i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #2a3b58;color:var(--acc);animation:nud 2.4s ease-in-out infinite}
+@keyframes nud{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+.stage{position:relative;height:690px}
+.win{position:absolute;background:rgba(10,15,25,.9);border:1px solid #22314a;border-radius:14px;box-shadow:0 30px 80px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.03);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .25s,border-color .25s,transform .25s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.win.front{border-color:#2d4266}
+.win.drag{box-shadow:0 46px 110px -20px rgba(0,0,0,.9),0 0 0 1px rgba(111,216,255,.25);transition:box-shadow .25s,border-color .25s}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:grab;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);user-select:none;touch-action:none;border-radius:14px 14px 0 0}
+.bar:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.win.drag .bar{cursor:grabbing}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.bar .ttl{flex:1;color:#c6d2ea}
+.grab{font-size:11px;color:#5d6b86;letter-spacing:.5px}
+.win:hover .grab{color:var(--acc)}
+
+#gpu{left:0;top:0;width:100%;z-index:2}
+.kv{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;padding:14px 14px 12px}
+.b{aspect-ratio:1.3;border-radius:4px;background:#0d1522;border:1px solid #16233a;transition:background-color .3s,box-shadow .3s,opacity .3s,transform .2s;cursor:default}
+.b.on{background:var(--c);border-color:transparent;box-shadow:0 0 12px -3px var(--c);cursor:pointer}
+.b.on.p{opacity:.42;box-shadow:none}
+.b.s{background:repeating-linear-gradient(135deg,#6fd8ff 0 3px,#2b8fb8 3px 6px);border-color:transparent;box-shadow:0 0 12px -3px #6fd8ff}
+.b.pop{animation:pop .38s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.kv.hov .b.on:not(.mine){opacity:.18}
+.kv.hov .b.mine{transform:scale(1.12);box-shadow:0 0 0 2px #fff,0 0 16px var(--c)}
+.b.boom{animation:boom .45s ease-out}
+@keyframes boom{0%{transform:scale(1.3);background:#fff}100%{transform:scale(1)}}
+
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:2px 14px 12px;font-size:13px;color:#c6d2ea}
+.rng{display:flex;align-items:center;gap:10px}
+.rng b{font:600 13px ui-monospace,Menlo,monospace;min-width:18px;color:var(--tx)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:130px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--f,50%),#1c2940 var(--f,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 0 0 4px rgba(111,216,255,.15);transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(111,216,255,.35)}
+.sw{font:inherit;font-size:13px;color:#c6d2ea;background:none;border:0;display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px}
+.sw span{width:32px;height:18px;border-radius:99px;background:#1c2940;position:relative;transition:background .25s}
+.sw span:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#8d9bb8;transition:transform .25s cubic-bezier(.2,.8,.2,1.2),background .25s}
+.sw[aria-checked=true] span{background:rgba(111,216,255,.35)}
+.sw[aria-checked=true] span:after{transform:translateX(14px);background:var(--acc)}
+.sw:focus-visible,.mini:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.mini{font:600 12.5px inherit;font-family:inherit;color:var(--tx);background:#111b2c;border:1px solid #22314a;border-radius:8px;padding:6px 11px;cursor:pointer;transition:border-color .2s,background .2s,transform .1s}
+.mini:hover{border-color:var(--acc)}.mini:active{transform:scale(.96)}
+.mini.p{background:var(--acc);color:#04121a;border-color:var(--acc)}
+.kst{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.kst>div{padding:10px 14px;font-size:11.5px;color:var(--mut);border-left:1px solid var(--line);line-height:1.3}
+.kst>div:first-child{border-left:0}
+.kst b{display:block;font:600 19px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx);margin-bottom:2px;transition:color .3s}
+.kst b.warn{color:var(--acc2)}.kst b.good{color:var(--ok)}
+.meter{height:3px;background:#13203a;margin-top:6px;border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s,background .3s}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:11px;color:#6d7b96;padding:9px 14px 11px;border-top:1px solid var(--line)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.lg.s{background:repeating-linear-gradient(135deg,#6fd8ff 0 2px,#2b8fb8 2px 4px)}.lg.p{background:hsl(25 85% 62%);opacity:.45}.lg.d{background:hsl(25 85% 62%)}
+.note .toy{margin-left:auto;font-style:italic}
+
+#term{left:12%;top:500px;width:360px;z-index:3}
+.tb{padding:12px 14px 6px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c6d2ea;min-height:118px}
+.tb .u{color:var(--acc)}.tb .a{margin-bottom:8px}.tb .sys{color:#5d6b86}
+.tb .think{color:var(--mut)}.tb .think:after{content:"";display:inline-block;width:12px;animation:dt 1s steps(4) infinite;overflow:hidden;vertical-align:bottom;white-space:nowrap}
+@keyframes dt{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.car{display:inline-block;width:7px;height:14px;background:var(--acc);vertical-align:-2px;margin-left:2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.tm{display:flex;align-items:center;gap:10px;padding:8px 12px 10px 14px;border-top:1px solid var(--line);font:11.5px ui-monospace,Menlo,monospace;color:var(--mut)}
+.tm #tmeta{flex:1}.tm .hit{color:var(--ok)}.tm .miss{color:var(--acc2)}
+.lnk{font:inherit;background:none;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk:hover{color:var(--tx)}
+
+.tip{position:absolute;z-index:20;pointer-events:none;background:#eef4ff;color:#06101c;font-size:12px;line-height:1.4;padding:7px 10px;border-radius:8px;max-width:240px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.show{opacity:1;transform:none}.tip b{display:block}
+
+/* reveal + tilt */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+#proj .card{transform-style:preserve-3d;will-change:transform;position:relative;overflow:hidden}
+#proj .card:after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(111,216,255,.10),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+#proj .card:hover:after{opacity:1}
+
+/* trace a request */
+.trace{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-14px 0 22px}
+.tcap{font-size:14.5px;color:#c6d2ea;min-height:24px;flex:1}
+.tcap b{color:var(--acc)}
+.layer{transition:border-color .35s,box-shadow .35s,transform .35s,opacity .35s;position:relative}
+.stack.tracing .layer{opacity:.45}
+.stack.tracing .layer.lit{opacity:1;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 40px -8px rgba(111,216,255,.5);transform:translateX(8px)}
+.layer .pk{position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc);opacity:0;transition:opacity .3s}
+.layer.lit .pk{opacity:1}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.6);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh;opacity:0;pointer-events:none;transition:opacity .18s}
+.cmdk.open{opacity:1;pointer-events:auto}
+.ckb{width:min(640px,92vw);background:#0b111c;border:1px solid #26385a;border-radius:16px;box-shadow:0 40px 120px rgba(0,0,0,.7);overflow:hidden;transform:translateY(-8px) scale(.98);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.cmdk.open .ckb{transform:none}
+.ckb input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font-size:17px;color:var(--tx);outline:none}
+#ckl{max-height:52vh;overflow:auto;padding:6px}
+.ck{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:10px;cursor:pointer}
+.ck .k{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);min-width:84px}
+.ck .n{font-weight:600;font-size:14.5px}.ck .d{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck .tx{min-width:0;flex:1}
+.ck.sel{background:#13203a}
+.ck mark{background:none;color:var(--acc)}
+.ckf{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.ck0{padding:22px;color:var(--mut);font-size:14px;text-align:center}
+
+@media(max-width:980px){
+ .hero>.wrap{grid-template-columns:1fr}
+ .stage{height:auto;display:flex;flex-direction:column;gap:16px}
+ .win{position:relative;left:auto!important;top:auto!important;width:100%!important}
+ .grab{display:none}.bar{cursor:default}
+}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,auto);gap:18px 40px}}@media(max-width:760px){.kbtn{margin-left:0}.kst b{font-size:16px}.note .toy{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+button.btn{font:inherit;font-weight:600;font-size:15px;cursor:pointer;color:var(--tx)}button.btn.p{color:#04121a}
 </style></head><body>
 <nav><div class="wrap"><b>Shridhar<span>.</span> inference</b><div class="links"><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#map">Map</a><a href="#path">Path</a><a href="#atlas">Atlas</a><a href="#contact">Contact</a></div></div></nav>
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><canvas id="bg" aria-hidden="true"></canvas><div class="wrap">
+<div class="hl">
 <div class="kick">Inference engineering, in public</div>
 <h1>I'm learning how LLMs <em>actually run fast</em>, and showing my work.</h1>
 <p class="lead">KV cache, vLLM, SGLang, kernels and serving. I build small, honest experiments with real numbers, write up what I learn, and keep a map of the whole field so you don't have to.</p>
 <div class="cta"><a class="btn p" href="#projects">See the projects</a><a class="btn" href="#atlas">Browse the atlas</a><a class="btn" href="https://github.com/Shridhar2104" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://x.com/Shridharr21" target="_blank" rel="noopener">X / Twitter</a></div>
-<div class="stats"><div><b id="s1"></b>curated resources</div><div><b id="s2"></b>papers by technique</div><div><b>4</b>projects in progress</div><div><b>7</b>stage learning path</div></div>
+<div class="stats"><div><b id="s1">0</b>curated resources</div><div><b id="s2">0</b>papers by technique</div><div><b data-n="4">0</b>projects in progress</div><div><b data-n="7">0</b>stage learning path</div></div>
+<p class="try"><i>→</i><span>Play with the GPU: drag the windows, add users, flip prefix caching, click a block to kill its request.</span></p>
+</div>
+<div class="stage" id="stage">
+ <div class="win front" id="gpu" role="group" aria-label="Interactive paged KV cache simulator">
+  <div class="bar" tabindex="0" aria-label="KV cache window. Drag, or use arrow keys to move. Double-click to reset."><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">gpu0 · paged KV cache</span><span class="grab">⠿ drag</span></div>
+  <div class="kv" id="kv" aria-hidden="true"></div>
+  <div class="ctrl">
+   <label class="rng" for="users">Users <input type="range" id="users" min="1" max="16" value="8" aria-label="Concurrent users"><b id="uv">8</b></label>
+   <button class="sw" id="pfx" role="switch" aria-checked="true"><span></span>Prefix caching</button>
+   <button class="mini" id="burst" title="Send 6 extra requests at once">+ Burst</button>
+   <button class="mini" id="pause" aria-pressed="false" title="Pause the simulation">Pause</button>
+  </div>
+  <div class="kst" aria-live="polite">
+   <div><b id="k-mem">0%</b>KV memory<div class="meter"><i id="k-bar"></i></div></div>
+   <div><b id="k-run">0</b>running</div>
+   <div><b id="k-wait">0</b>waiting for memory</div>
+   <div><b id="k-reuse">0</b>prompt tokens reused</div>
+  </div>
+  <div class="note"><span><span class="lg s"></span>shared system prompt</span><span><span class="lg p"></span>per-user prompt copy</span><span><span class="lg d"></span>generated tokens</span><span class="toy">toy model, not a benchmark</span></div>
+ </div>
+ <div class="win" id="term" role="group" aria-label="Streaming chat demo">
+  <div class="bar" tabindex="0" aria-label="Chat window. Drag, or use arrow keys to move. Double-click to reset."><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">chat.stream</span><span class="grab">⠿ drag</span></div>
+  <div class="tb" id="tb" aria-live="polite"><div class="sys"># 2,000-token system prompt loaded. Ask twice and watch time-to-first-token.</div></div>
+  <div class="tm"><span id="tmeta">TTFT – · cache –</span><button class="lnk" id="flush" hidden>clear cache</button><button class="mini p" id="ask">Ask</button></div>
+ </div>
+ <div class="tip" id="tip" role="tooltip"></div>
+</div>
 </div></header>
 <section id="projects"><div class="wrap"><h2>Now building</h2><p class="sub">Each project answers one question with one fixed workload and one change at a time. Status is honest: the tables fill in as numbers are measured.</p><div class="grid" id="proj"></div></div></section>
 <section id="writing"><div class="wrap"><h2>Writing</h2><p class="sub">Long-form explainers with sourced figures.</p>
@@ -70,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--mut);fon
 <script>
 const D={"lib":[{"c":"Engines","n":"vLLM","u":"https://github.com/vllm-project/vllm","d":"Default open-source high-throughput server. PagedAttention, V1 engine, automatic prefix caching. v0.34 (Nov 2026)."},{"c":"Engines","n":"SGLang","u":"https://github.com/sgl-project/sglang","d":"RadixAttention prefix caching; strong for agents, structured output, multimodal. v1.0 shipped 4 Dec 2026."},{"c":"Engines","n":"TensorRT-LLM","u":"https://github.com/NVIDIA/TensorRT-LLM","d":"NVIDIA's peak-performance engine on NVIDIA GPUs. NVFP4 KV cache in v1.3."},{"c":"Engines","n":"NVIDIA Dynamo","u":"https://github.com/ai-dynamo/dynamo","d":"Distributed orchestration over vLLM/SGLang/TRT-LLM: disaggregated prefill/decode, KV-aware routing, NIXL transfers."},{"c":"Engines","n":"llm-d","u":"https://github.com/llm-d/llm-d","d":"Kubernetes-native distributed inference (Google, Red Hat, IBM; CNCF Sandbox). 1.0 on 20 Oct 2026."},{"c":"Engines","n":"llama.cpp","u":"https://github.com/ggml-org/llama.cpp","d":"GGUF runtime for CPU, GPU and Apple Metal. The local-inference backbone."},{"c":"Engines","n":"Ollama","u":"https://github.com/ollama/ollama","d":"Developer-friendly local runner and API on top of llama.cpp."},{"c":"Engines","n":"LMDeploy","u":"https://github.com/InternLM/lmdeploy","d":"InternLM's TurboMind engine; strong mixed-precision and MXFP4 support."},{"c":"Engines","n":"ExLlamaV3","u":"https://github.com/turboderp-org/exllamav3","d":"Best quality-per-bit on a single consumer GPU (EXL3, QTIP-based)."},{"c":"Engines","n":"MLX / mlx-lm","u":"https://github.com/ml-explore/mlx-lm","d":"Apple-silicon inference and fine-tuning."},{"c":"Engines","n":"MLC-LLM","u":"https://github.com/mlc-ai/mlc-llm","d":"Compiler-based (TVM) deployment to browser, mobile and edge."},{"c":"Engines","n":"ONNX Runtime GenAI","u":"https://github.com/microsoft/onnxruntime-genai","d":"Microsoft's generate() loop for Windows, DirectML, CUDA and CPU."},{"c":"Engines","n":"KTransformers","u":"https://github.com/kvcache-ai/ktransformers","d":"CPU/GPU hybrid inference for huge MoE models on modest hardware."},{"c":"Engines","n":"mistral.rs","u":"https://github.com/EricLBuehler/mistral.rs","d":"Fast inference engine written in Rust."},{"c":"Engines","n":"Basalt (new, 2026)","u":"https://github.com/jesdga95/basalt","d":"Local engine tuned for Blackwell consumer/workstation GPUs: NVFP4, DFlash 2 speculative drafting, MoE experts in system RAM."},{"c":"Engines","n":"Triton Inference Server","u":"https://github.com/triton-inference-server/server","d":"NVIDIA's general multi-framework model server."},{"c":"Engines","n":"TGI (maintenance mode)","u":"https://github.com/huggingface/text-generation-inference","d":"Hugging Face's server; in maintenance mode since ~Dec 2025. HF now points to vLLM/SGLang/llama.cpp/MLX."},{"c":"KV & orchestration","n":"LMCache","u":"https://github.com/LMCache/LMCache","d":"KV-cache offload and sharing layer for vLLM, SGLang and llm-d."},{"c":"KV & orchestration","n":"Mooncake","u":"https://github.com/kvcache-ai/Mooncake","d":"Kimi's KV-cache-centric disaggregated serving: transfer engine + distributed KV store."},{"c":"KV & orchestration","n":"NIXL","u":"https://github.com/ai-dynamo/nixl","d":"NVIDIA's low-latency data-transfer library used for KV movement in Dynamo."},{"c":"KV & orchestration","n":"AIBrix","u":"https://github.com/vllm-project/aibrix","d":"Control plane for vLLM at scale: routing, autoscaling, LoRA management."},{"c":"KV & orchestration","n":"KServe","u":"https://github.com/kserve/kserve","d":"Kubernetes model-serving standard; integrates vLLM/llm-d."},{"c":"Kernels & tools","n":"FlashAttention (FA2/FA3/FA4)","u":"https://github.com/Dao-AILab/flash-attention","d":"IO-aware exact attention. FA3 for Hopper, FA4 for Blackwell (CuTe-DSL, 2026)."},{"c":"Kernels & tools","n":"FlashInfer","u":"https://github.com/flashinfer-ai/flashinfer","d":"Attention, sampling, MoE and GEMM kernels built for serving; inside vLLM and SGLang."},{"c":"Kernels & tools","n":"Triton","u":"https://github.com/triton-lang/triton","d":"Python DSL for writing GPU kernels. The easiest serious entry point."},{"c":"Kernels & tools","n":"CUTLASS / CuTe / CuTe-DSL","u":"https://github.com/NVIDIA/cutlass","d":"NVIDIA GEMM templates and Python DSL; powers FA4."},{"c":"Kernels & tools","n":"ThunderKittens","u":"https://github.com/HazyResearch/ThunderKittens","d":"Tile primitives for fast kernels; 2.0 adds Blackwell, MXFP8, NVFP4."},{"c":"Kernels & tools","n":"TileLang","u":"https://github.com/tile-ai/tilelang","d":"Tile-level kernel DSL."},{"c":"Kernels & tools","n":"DeepGEMM","u":"https://github.com/deepseek-ai/DeepGEMM","d":"DeepSeek's FP8/FP4 GEMMs and fused MoE kernels."},{"c":"Kernels & tools","n":"FlashMLA","u":"https://github.com/deepseek-ai/FlashMLA","d":"DeepSeek's Multi-head Latent Attention decode kernels."},{"c":"Kernels & tools","n":"DeepEP","u":"https://github.com/deepseek-ai/DeepEP","d":"Expert-parallel all-to-all communication for MoE."},{"c":"Kernels & tools","n":"Marlin","u":"https://github.com/IST-DASLab/marlin","d":"INT4 x FP16 mixed-precision GEMM used in vLLM."},{"c":"Kernels & tools","n":"torchao","u":"https://github.com/pytorch/ao","d":"PyTorch-native quantization and sparsity."},{"c":"Kernels & tools","n":"llm-compressor","u":"https://github.com/vllm-project/llm-compressor","d":"Quantize models (FP8, INT4, NVFP4) for vLLM."},{"c":"Kernels & tools","n":"NVIDIA Model Optimizer","u":"https://github.com/NVIDIA/TensorRT-Model-Optimizer","d":"NVFP4/FP8 quantization toolkit."},{"c":"Kernels & tools","n":"AITER","u":"https://github.com/ROCm/aiter","d":"AMD ROCm operator library for inference."},{"c":"Hardware","n":"NVIDIA Blackwell (B200/B300, GB300 NVL72)","u":"https://www.nvidia.com/en-us/data-center/gb300-nvl72/","d":"The 2025-26 workhorse; NVFP4 and rack-scale NVLink."},{"c":"Hardware","n":"NVIDIA Vera Rubin NVL72","u":"https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/","d":"In production late 2026; HBM4, first MLPerf results in v6.1."},{"c":"Hardware","n":"AMD Instinct MI355X / MI455X","u":"https://www.amd.com/en/products/accelerators/instinct/mi400.html","d":"HBM-heavy alternative; vLLM/SGLang run on ROCm."},{"c":"Hardware","n":"Google TPU (Ironwood, TPU 8i)","u":"https://cloud.google.com/tpu","d":"TPU 8i is serving-focused; vLLM and SGLang run on TPU since Oct 2026."},{"c":"Hardware","n":"AWS Trainium3 / Inferentia","u":"https://aws.amazon.com/ec2/instance-types/trn3/","d":"AWS silicon for training and serving."},{"c":"Hardware","n":"Groq","u":"https://groq.com","d":"LPU-based inference cloud; NVIDIA licensed its tech in Dec 2025."},{"c":"Hardware","n":"Cerebras","u":"https://www.cerebras.ai","d":"Wafer-scale decode; disaggregated GPU-prefill + WSE-decode (Nov 2026)."},{"c":"Benchmarks","n":"MLPerf Inference","u":"https://mlcommons.org/benchmarks/inference","d":"Industry-standard benchmark. v6.1 (Sep 2026) added agentic tests."},{"c":"Benchmarks","n":"SemiAnalysis InferenceX","u":"https://inferencex.semianalysis.com","d":"Continuous open benchmarks across NVIDIA, AMD, TPU, Trainium; includes AgentX long-context."},{"c":"Benchmarks","n":"Artificial Analysis","u":"https://artificialanalysis.ai/leaderboards/providers","d":"Provider speed, latency and price leaderboards."},{"c":"Benchmarks","n":"Modal LLM Engineer's Almanac","u":"https://modal.com/llm-almanac","d":"Engine benchmarks with methodology."},{"c":"Papers","t":"Fundamentals & roofline","n":"Efficiently Scaling Transformer Inference (2022)","u":"https://arxiv.org/abs/2211.05102","d":"Latency vs cost under sharding; the analytical foundation."},{"c":"Papers","t":"Fundamentals & roofline","n":"How To Scale Your Model (2025, book)","u":"https://jax-ml.github.io/scaling-book/","d":"Rooflines, sharding and inference math, done properly."},{"c":"Papers","t":"Fundamentals & roofline","n":"LLM Inference Unveiled: Survey and Roofline Insights (2024)","u":"https://arxiv.org/abs/2402.16363","d":"Roofline applied to inference techniques."},{"c":"Papers","t":"Fundamentals & roofline","n":"A Survey on Efficient Inference for LLMs (2024)","u":"https://arxiv.org/abs/2404.14294","d":"Broad taxonomy."},{"c":"Papers","t":"Attention kernels","n":"FlashAttention (2022)","u":"https://arxiv.org/abs/2205.14135","d":"Exact attention without writing the N×N matrix to HBM."},{"c":"Papers","t":"Attention kernels","n":"FlashAttention-2 (2023)","u":"https://arxiv.org/abs/2307.08691","d":"Better parallelism, ~2x over FA1."},{"c":"Papers","t":"Attention kernels","n":"FlashAttention-3 (2024)","u":"https://arxiv.org/abs/2407.08608","d":"Hopper: async TMA/WGMMA, warp specialization, FP8."},{"c":"Papers","t":"Attention kernels","n":"Flash-Decoding (2023)","u":"https://crfm.stanford.edu/2023/10/12/flashdecoding.html","d":"Split KV across blocks so small-batch decode fills the GPU."},{"c":"Papers","t":"Attention kernels","n":"FlashInfer (2025)","u":"https://arxiv.org/abs/2501.01005","d":"Customizable attention engine for serving."},{"c":"Papers","t":"Attention kernels","n":"FlashAttention-4 (2026)","u":"https://arxiv.org/abs/2603.05451","d":"Algorithm/pipeline co-design for Blackwell."},{"c":"Papers","t":"KV cache memory","n":"PagedAttention / vLLM (2023)","u":"https://arxiv.org/abs/2309.06180","d":"OS-style paging of the KV cache."},{"c":"Papers","t":"KV cache memory","n":"vAttention (2024)","u":"https://arxiv.org/abs/2405.04437","d":"Contiguous virtual KV via CUDA virtual memory."},{"c":"Papers","t":"Prefix caching & KV reuse","n":"SGLang / RadixAttention (2023)","u":"https://arxiv.org/abs/2312.07104","d":"Radix-tree prefix cache with LRU eviction."},{"c":"Papers","t":"Prefix caching & KV reuse","n":"Prompt Cache (2023)","u":"https://arxiv.org/abs/2311.04934","d":"Modular reuse of attention states."},{"c":"Papers","t":"Prefix caching & KV reuse","n":"CacheGen (2023)","u":"https://arxiv.org/abs/2310.07240","d":"Compress and stream KV over the network."},{"c":"Papers","t":"Prefix caching & KV reuse","n":"CacheBlend (2024)","u":"https://arxiv.org/abs/2405.16444","d":"Reuse KV for non-prefix RAG chunks."},{"c":"Papers","t":"Prefix caching & KV reuse","n":"LMCache (2025)","u":"https://arxiv.org/abs/2510.09665","d":"KV cache layer for vLLM and SGLang."},{"c":"Papers","t":"Batching & scheduling","n":"Orca (OSDI 2022)","u":"https://www.usenix.org/conference/osdi22/presentation/yu","d":"Iteration-level scheduling = continuous batching."},{"c":"Papers","t":"Batching & scheduling","n":"SARATHI (2023)","u":"https://arxiv.org/abs/2308.16369","d":"Chunked prefill with piggybacked decodes."},{"c":"Papers","t":"Batching & scheduling","n":"Sarathi-Serve (2024)","u":"https://arxiv.org/abs/2403.02310","d":"Stall-free throughput/latency trade-off."},{"c":"Papers","t":"Batching & scheduling","n":"FastServe (2023)","u":"https://arxiv.org/abs/2305.05920","d":"Preemptive scheduling to cut completion time."},{"c":"Papers","t":"Batching & scheduling","n":"NanoFlow (2024)","u":"https://arxiv.org/abs/2408.12757","d":"Overlap compute, memory and network within a device."},{"c":"Papers","t":"Disaggregated prefill/decode","n":"DistServe (2024)","u":"https://arxiv.org/abs/2401.09670","d":"Goodput-optimized P/D split."},{"c":"Papers","t":"Disaggregated prefill/decode","n":"Splitwise (2023)","u":"https://arxiv.org/abs/2311.18677","d":"Phase splitting across mixed hardware."},{"c":"Papers","t":"Disaggregated prefill/decode","n":"Mooncake (2024)","u":"https://arxiv.org/abs/2407.00079","d":"Kimi's KV-centric production architecture."},{"c":"Papers","t":"Disaggregated prefill/decode","n":"DéjàVu (2024)","u":"https://arxiv.org/abs/2403.01876","d":"KV streaming for disaggregation and fault tolerance."},{"c":"Papers","t":"Speculative decoding","n":"Speculative Decoding, Leviathan et al. (2022)","u":"https://arxiv.org/abs/2211.17192","d":"The original lossless algorithm."},{"c":"Papers","t":"Speculative decoding","n":"Speculative Sampling, Chen et al. (2023)","u":"https://arxiv.org/abs/2302.01318","d":"DeepMind's concurrent version."},{"c":"Papers","t":"Speculative decoding","n":"SpecInfer (2023)","u":"https://arxiv.org/abs/2305.09781","d":"Tree-based speculation and verification."},{"c":"Papers","t":"Speculative decoding","n":"Medusa (2024)","u":"https://arxiv.org/abs/2401.10774","d":"Extra decoding heads instead of a draft model."},{"c":"Papers","t":"Speculative decoding","n":"EAGLE-3 (2025)","u":"https://arxiv.org/abs/2503.01840","d":"Current standard drafter in vLLM and SGLang (see also EAGLE, EAGLE-2)."},{"c":"Papers","t":"Speculative decoding","n":"Lookahead Decoding (2024)","u":"https://arxiv.org/abs/2402.02057","d":"Draft-free Jacobi decoding."},{"c":"Papers","t":"Quantization","n":"LLM.int8() (2022)","u":"https://arxiv.org/abs/2208.07339","d":"8-bit matmul with outlier handling."},{"c":"Papers","t":"Quantization","n":"GPTQ (2022)","u":"https://arxiv.org/abs/2210.17323","d":"One-shot 3-4 bit weight quantization."},{"c":"Papers","t":"Quantization","n":"SmoothQuant (2022)","u":"https://arxiv.org/abs/2211.10438","d":"W8A8 by migrating activation outliers."},{"c":"Papers","t":"Quantization","n":"AWQ (2023)","u":"https://arxiv.org/abs/2306.00978","d":"Activation-aware W4; widely deployed."},{"c":"Papers","t":"Quantization","n":"FP8 Formats for Deep Learning (2022)","u":"https://arxiv.org/abs/2209.05433","d":"Defines E4M3/E5M2."},{"c":"Papers","t":"Quantization","n":"KIVI (2024)","u":"https://arxiv.org/abs/2402.02750","d":"2-bit KV cache quantization."},{"c":"Papers","t":"Quantization","n":"QServe (2024)","u":"https://arxiv.org/abs/2405.04532","d":"W4A8KV4 system co-design."},{"c":"Papers","t":"KV compression & eviction","n":"H2O (2023)","u":"https://arxiv.org/abs/2306.14048","d":"Heavy-hitter eviction."},{"c":"Papers","t":"KV compression & eviction","n":"StreamingLLM / Attention Sinks (2023)","u":"https://arxiv.org/abs/2309.17453","d":"Sink tokens + sliding window."},{"c":"Papers","t":"KV compression & eviction","n":"SnapKV (2024)","u":"https://arxiv.org/abs/2404.14469","d":"Compress prompt KV by observed attention."},{"c":"Papers","t":"MoE & expert parallelism","n":"DeepSeek-V3 Technical Report (2024)","u":"https://arxiv.org/abs/2412.19437","d":"Deployment section: P/D-specific EP, redundant experts, MTP."},{"c":"Papers","t":"MoE & expert parallelism","n":"DeepSeek V3/R1 inference system overview (2025)","u":"https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md","d":"How a frontier lab actually serves MoE."},{"c":"Papers","t":"MoE & expert parallelism","n":"MegaBlocks (2022)","u":"https://arxiv.org/abs/2211.15841","d":"Block-sparse dropless MoE kernels."},{"c":"Papers","t":"MoE & expert parallelism","n":"MegaScale-Infer (2025)","u":"https://arxiv.org/abs/2504.02263","d":"Disaggregated attention and experts."},{"c":"Papers","t":"Long context & parallelism","n":"Megatron-LM (2019)","u":"https://arxiv.org/abs/1909.08053","d":"Tensor parallelism, still the standard layout."},{"c":"Papers","t":"Long context & parallelism","n":"Ring Attention (2023)","u":"https://arxiv.org/abs/2310.01889","d":"Blockwise attention around a device ring."},{"c":"Papers","t":"Long context & parallelism","n":"DeepSpeed Ulysses (2023)","u":"https://arxiv.org/abs/2309.14509","d":"Sequence parallelism via all-to-all."},{"c":"Papers","t":"Long context & parallelism","n":"Context Parallelism for Million-Token Inference (2024)","u":"https://arxiv.org/abs/2411.01783","d":"Meta's CP for prefill."},{"c":"Papers","t":"Long context & parallelism","n":"Helix Parallelism (2025)","u":"https://arxiv.org/abs/2507.07120","d":"NVIDIA sharding for multi-million-token decode."},{"c":"Papers","t":"Multi-LoRA & structured output","n":"S-LoRA (2023)","u":"https://arxiv.org/abs/2311.03285","d":"Thousands of concurrent adapters."},{"c":"Papers","t":"Multi-LoRA & structured output","n":"Punica (2023)","u":"https://arxiv.org/abs/2310.18547","d":"SGMV kernel for mixed-LoRA batches."},{"c":"Papers","t":"Multi-LoRA & structured output","n":"Outlines (2023)","u":"https://arxiv.org/abs/2307.09702","d":"Regex/CFG to FSM-indexed vocabulary."},{"c":"Papers","t":"Multi-LoRA & structured output","n":"XGrammar (2024)","u":"https://arxiv.org/abs/2411.15100","d":"Near-zero-overhead grammar engine; default in vLLM and SGLang."},{"c":"Papers","t":"Frontier (2025-2026)","n":"DeepSeek-V2 / MLA (2024)","u":"https://arxiv.org/abs/2405.04434","d":"Latent KV compression."},{"c":"Papers","t":"Frontier (2025-2026)","n":"Native Sparse Attention (2025)","u":"https://arxiv.org/abs/2502.11089","d":"Hardware-aligned trainable sparse attention."},{"c":"Papers","t":"Frontier (2025-2026)","n":"DeepSeek-V3.2 / DSA (2025)","u":"https://arxiv.org/abs/2512.02556","d":"Lightning-indexer sparse attention for cheap long context."},{"c":"Papers","t":"Frontier (2025-2026)","n":"Insights into DeepSeek-V3: Hardware Reflections (2025)","u":"https://arxiv.org/abs/2505.09343","d":"Co-design lessons: MLA, FP8, EP networking."},{"c":"Papers","t":"Frontier (2025-2026)","n":"Hardware-Efficient Attention for Fast Decoding (2025)","u":"https://arxiv.org/abs/2505.21487","d":"High-arithmetic-intensity attention variants."},{"c":"Papers","t":"Frontier (2025-2026)","n":"Kimi Linear (2025)","u":"https://arxiv.org/abs/2510.26692","d":"Hybrid linear attention shrinks KV."},{"c":"Papers","t":"Frontier (2025-2026)","n":"Scaling Test-Time Compute Optimally (2024)","u":"https://arxiv.org/abs/2408.03314","d":"Why reasoning models change serving."},{"c":"Papers","t":"Frontier (2025-2026)","n":"HiSparse (2026, preprint)","u":"https://arxiv.org/abs/2608.07009","d":"Hierarchical HBM/host KV for sparse-attention decode; merged into SGLang."},{"c":"Books & guides","n":"Inference Engineering (Philip Kiely, Baseten, 2026)","u":"https://www.baseten.co/inference-engineering/","d":"The first book on the job itself. Free online."},{"c":"Books & guides","n":"How to Scale Your Model (Google DeepMind)","u":"https://jax-ml.github.io/scaling-book/","d":"Read the roofline and inference chapters first."},{"c":"Books & guides","n":"ML Engineering (Stas Bekman)","u":"https://github.com/stas00/ml-engineering","d":"Open book on hardware, networking, debugging; has an inference section."},{"c":"Books & guides","n":"Making Deep Learning Go Brrrr (Horace He)","u":"https://horace.io/brrr_intro.html","d":"Compute- vs memory- vs overhead-bound, from first principles."},{"c":"Books & guides","n":"Transformer Inference Arithmetic (kipply)","u":"https://kipp.ly/transformer-inference-arithmetic/","d":"Back-of-envelope KV, FLOPs and latency math."},{"c":"Books & guides","n":"Inside vLLM (Aleksa Gordić)","u":"https://www.aleksagordic.com/blog/vllm","d":"Code-level walkthrough of the V1 engine."},{"c":"Books & guides","n":"Programming Massively Parallel Processors, 4th ed.","u":"https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-323-91231-0","d":"The CUDA textbook."},{"c":"Books & guides","n":"How to Optimize a CUDA Matmul Kernel (Simon Boehm)","u":"https://siboehm.com/articles/22/CUDA-MMM","d":"The worklog format everyone copies."},{"c":"Books & guides","n":"Large Transformer Model Inference Optimization (Lilian Weng)","u":"https://lilianweng.github.io/posts/2023-01-10-inference-optimization/","d":"Survey of the classic techniques."},{"c":"Books & guides","n":"Baseten: A guide to LLM inference and performance","u":"https://www.baseten.co/blog/llm-transformer-inference-guide/","d":"Arithmetic intensity vs ops:byte."},{"c":"Books & guides","n":"Anyscale: Continuous batching","u":"https://www.anyscale.com/blog/continuous-batching-llm-inference","d":"The classic explainer."},{"c":"Books & guides","n":"Modal GPU Glossary","u":"https://modal.com/gpu-glossary","d":"GPU concepts, clearly explained."},{"c":"Courses","n":"GPU MODE lectures","u":"https://www.youtube.com/@GPUMODE","d":"125+ lectures; code at github.com/gpu-mode/lectures."},{"c":"Courses","n":"CMU 11-868 LLM Systems","u":"https://llmsystem.github.io/llmsystem2026fall/","d":"Full LLM systems course (Fall 2026)."},{"c":"Courses","n":"CMU 15-442/642 ML Systems","u":"https://mlsyscourse.org/","d":"ML systems course."},{"c":"Courses","n":"Stanford CS336: Language Modeling from Scratch","u":"https://cs336.stanford.edu/","d":"GPUs, kernels, Triton, parallelism, inference."},{"c":"Courses","n":"MIT 6.5940 Efficient AI (Song Han)","u":"https://hanlab.mit.edu/courses/2026-fall-65940","d":"Quantization, pruning, efficient serving."},{"c":"Courses","n":"CMU 10-414 Deep Learning Systems","u":"https://dlsyscourse.org/","d":"Build a DL framework (needle)."},{"c":"Build from scratch","n":"nano-vllm","u":"https://github.com/GeeeekExplorer/nano-vllm","d":"~1,200 lines of Python; prefix cache, TP, CUDA graphs. Read it end to end."},{"c":"Build from scratch","n":"mini-sglang","u":"https://github.com/sgl-project/mini-sglang","d":"Official ~5k-line SGLang: radix cache, chunked prefill, overlap scheduling."},{"c":"Build from scratch","n":"gpt-fast","u":"https://github.com/meta-pytorch/gpt-fast","d":"<1,000 lines of PyTorch: compile, int4/int8, speculative decoding."},{"c":"Build from scratch","n":"yalm + \"Fast LLM Inference From Scratch\"","u":"https://andrewkchan.dev/posts/yalm.html","d":"C++/CUDA engine built step by step (344 points on HN)."},{"c":"Build from scratch","n":"llm.c / nanochat","u":"https://github.com/karpathy/nanochat","d":"Karpathy's minimal end-to-end stacks."},{"c":"Build from scratch","n":"flash-attention-minimal","u":"https://github.com/tspeterkim/flash-attention-minimal","d":"FlashAttention in ~100 lines of CUDA."},{"c":"Build from scratch","n":"GPU Puzzles","u":"https://github.com/srush/GPU-Puzzles","d":"Learn CUDA by puzzles."},{"c":"Build from scratch","n":"Triton Puzzles","u":"https://github.com/srush/Triton-Puzzles","d":"Learn Triton by puzzles."},{"c":"Build from scratch","n":"LeetGPU","u":"https://leetgpu.com/","d":"50+ kernel challenges on real GPUs."},{"c":"Build from scratch","n":"GPU MODE leaderboards","u":"https://www.gpumode.com/","d":"Public, verifiable kernel competitions."},{"c":"Blogs & news","n":"vLLM blog","u":"https://blog.vllm.ai/","d":""},{"c":"Blogs & news","n":"LMSYS / SGLang blog","u":"https://lmsys.org/blog/","d":""},{"c":"Blogs & news","n":"SemiAnalysis","u":"https://newsletter.semianalysis.com/","d":"Inference economics and hardware."},{"c":"Blogs & news","n":"Thonk From First Principles (Horace He)","u":"https://www.thonking.ai/","d":""},{"c":"Blogs & news","n":"Tri Dao's blog","u":"https://tridao.me/blog/","d":""},{"c":"Blogs & news","n":"Hazy Research blog","u":"https://hazyresearch.stanford.edu/blog","d":""},{"c":"Blogs & news","n":"PyTorch blog","u":"https://pytorch.org/blog/","d":""},{"c":"Blogs & news","n":"NVIDIA technical blog","u":"https://developer.nvidia.com/blog/","d":""},{"c":"Blogs & news","n":"Chips and Cheese","u":"https://chipsandcheese.com/","d":"Microarchitecture deep dives."},{"c":"Blogs & news","n":"Latent Space","u":"https://www.latent.space/podcast","d":"Podcast + newsletter."},{"c":"Blogs & news","n":"Engineering blogs: Baseten · Together · Fireworks · Modal","u":"https://www.baseten.co/blog/","d":""},{"c":"Community","n":"GPU MODE Discord","u":"https://discord.gg/gpumode","d":"~32k members; lectures, working groups, kernel competitions."},{"c":"Community","n":"vLLM Forum","u":"https://discuss.vllm.ai/","d":"Open to all. Slack (slack.vllm.ai) needs an issue/PR or referral."},{"c":"Community","n":"vLLM office hours","u":"https://vllm.ai/office-hours","d":"Every other Thursday 2pm ET (00:30 IST Fri); you can volunteer to present."},{"c":"Community","n":"SGLang community","u":"https://www.sglang.io/community","d":"Slack and events, including an India Luma calendar."},{"c":"Community","n":"r/LocalLLaMA","u":"https://www.reddit.com/r/LocalLLaMA/","d":"Benchmarks on real hardware land well. 1/10 self-promo rule; disclose your work."},{"c":"Community","n":"Hacker News","u":"https://news.ycombinator.com/","d":"Show HN for runnable projects; normal submissions for posts."},{"c":"Community","n":"vLLM meetups (Luma)","u":"https://luma.com/vLLM-Meetups","d":"Bengaluru meetup ran 19 Sep 2026 at Red Hat (212 attended)."},{"c":"Community","n":"vLLM India CFP","u":"https://www.submitcfp.com/meetups/vllm-india","d":"5-min lightning or 20-min talks; first-time speakers welcome."},{"c":"Community","n":"PyTorch Bengaluru","u":"https://www.meetup.com/pytorch-bengaluru/","d":"Regular meetups at Red Hat."},{"c":"Community","n":"PyTorch Day India","u":"https://events.linuxfoundation.org/pytorch-day-india/","d":"Feb 2026 in Bengaluru (~460 attendees), with posters."},{"c":"Community","n":"AI Performance Engineering Meetup (Bangalore)","u":"https://www.meetup.com/ai-performance-engineering-bangalore/","d":"~9.4k members."},{"c":"People","n":"Woosuk Kwon","u":"https://github.com/WoosukKwon","d":"vLLM / PagedAttention creator"},{"c":"People","n":"Zhuohan Li","u":"https://github.com/zhuohan123","d":"vLLM co-creator"},{"c":"People","n":"Simon Mo","u":"https://github.com/simon-mo","d":"vLLM lead"},{"c":"People","n":"Kaichao You","u":"https://github.com/youkaichao","d":"vLLM core"},{"c":"People","n":"Michael Goin","u":"https://github.com/mgoin","d":"vLLM quantization & perf (Red Hat)"},{"c":"People","n":"Lianmin Zheng","u":"https://lmzheng.net/","d":"SGLang / LMSYS"},{"c":"People","n":"Ying Sheng","u":"https://github.com/Ying1123","d":"SGLang co-creator"},{"c":"People","n":"Yineng Zhang","u":"https://github.com/zhyncs","d":"SGLang lead maintainer"},{"c":"People","n":"Zihao Ye","u":"https://github.com/yzh119","d":"FlashInfer creator"},{"c":"People","n":"Tri Dao","u":"https://tridao.me/","d":"FlashAttention"},{"c":"People","n":"Horace He","u":"https://www.thonking.ai/","d":"\"brrr\", FlexAttention"},{"c":"People","n":"Mark Saroufim","u":"https://github.com/msaroufim","d":"GPU MODE co-founder"},{"c":"People","n":"Georgi Gerganov","u":"https://github.com/ggerganov","d":"llama.cpp / ggml"},{"c":"People","n":"Philip Kiely","u":"https://philipkiely.com/","d":"Author, Inference Engineering"},{"c":"People","n":"Charles Frye","u":"https://github.com/charlesfrye","d":"Modal; GPU Glossary"},{"c":"People","n":"Dylan Patel","u":"https://newsletter.semianalysis.com/","d":"SemiAnalysis"},{"c":"People","n":"Stas Bekman","u":"https://github.com/stas00","d":"ML Engineering book"},{"c":"People","n":"Sasha Rush","u":"https://github.com/srush","d":"GPU & Triton Puzzles"},{"c":"People","n":"Aleksa Gordić","u":"https://www.aleksagordic.com/","d":"Inside vLLM"},{"c":"People","n":"Andrej Karpathy","u":"https://github.com/karpathy","d":"llm.c, nanochat"},{"c":"Venues","n":"MLSys","u":"https://mlsys.org/","d":"Main venue for serving and kernel papers."},{"c":"Venues","n":"OSDI","u":"https://www.usenix.org/conference/osdi27","d":""},{"c":"Venues","n":"SOSP","u":"https://sigops.org/s/conferences/sosp/2026/","d":""},{"c":"Venues","n":"ASPLOS","u":"https://asplos-conference.org/","d":""},{"c":"Venues","n":"PyTorch Conference","u":"https://events.linuxfoundation.org/pytorch-conference/","d":"vLLM/SGLang/torchao maintainers speak here."},{"c":"Venues","n":"NVIDIA GTC","u":"https://www.nvidia.com/gtc/","d":"Sessions free on demand."},{"c":"Venues","n":"Hot Chips","u":"https://hotchips.org/","d":""},{"c":"Venues","n":"vLLM meetup recordings","u":"https://docs.vllm.ai/en/latest/community/meetups.html","d":""},{"c":"Jobs","n":"Baseten: SWE, Inference Performance","u":"https://jobs.ashbyhq.com/baseten/7cb19a05-8e5b-44cf-b3e7-19949e2eff04","d":"TRT-LLM, quantization, spec decoding, upstream vLLM/SGLang work."},{"c":"Jobs","n":"Modal: MTS, Research (Inference)","u":"https://jobs.ashbyhq.com/modal/73c97bbc-8e27-4c5d-b38b-90b3afdb0d93","d":"Speculators, P/D disaggregation, FP8/INT4, KV management."},{"c":"Jobs","n":"Together AI: FDE, Strategic Inference","u":"https://job-boards.greenhouse.io/togetherai/jobs/5131941007","d":"Engine selection and tuning to hit SLOs."},{"c":"Jobs","n":"Fireworks AI: MTS, Performance Optimization","u":"https://jobs.ashbyhq.com/fireworks/7ad6d17e-950e-4413-be33-9c1489f069d8","d":"CUDA/ROCm, Nsight, multi-GPU debugging."},{"c":"Jobs","n":"Anthropic: Performance Engineer, Inference Systems","u":"https://job-boards.greenhouse.io/anthropic/jobs/5224564008","d":"Profiling, rooflines, tail latency, numerics across GPU/TPU/Trainium."},{"c":"Jobs","n":"NVIDIA: Senior SWE, AI Inference Performance","u":"https://jobs.nvidia.com/careers/job/893397360291","d":"TTFT/ITL/P99, speed-of-light models, CUDA Graphs."},{"c":"Jobs","n":"Sarvam AI (Bengaluru): Performance Engineer, Inference","u":"https://jobs.ashbyhq.com/sarvam/7d2faba2-21a1-4a8a-aff5-f708a6959195","d":"SGLang/vLLM source fluency, disaggregation, 100B+ MoE serving."}],"path":[["1. Foundations","Rooflines, prefill vs decode, KV cache math, why decode is memory-bound.",["Making Deep Learning Go Brrrr","Transformer Inference Arithmetic","How to Scale Your Model: inference chapter"],"Write a KV-cache capacity calculator and check it against a real GPU."],["2. Engine internals","PagedAttention, continuous batching, chunked prefill, prefix caching.",["vLLM paper","Orca","Sarathi-Serve","SGLang paper","Inside vLLM"],"Read nano-vllm end to end; then mini-sglang."],["3. Measure honestly","TTFT, TPOT, p95/p99, goodput, cost per 1M tokens.",["Modal LLM Almanac","InferenceX methodology","Artificial Analysis"],"Benchmark one model across concurrency 1/10/50 and publish the table."],["4. Make it cheaper","Quantization (FP8, AWQ, GPTQ, NVFP4) and speculative decoding (EAGLE-3).",["AWQ","SmoothQuant","EAGLE-3","Medusa"],"FP16 vs FP8 vs AWQ on one GPU, with an accuracy delta."],["5. Kernels","GPU memory hierarchy, Triton, CUDA, profiling with Nsight.",["GPU/Triton Puzzles","Simon Boehm matmul worklog","FlashAttention 1-3","Flash-Decoding"],"A paged-KV decode kernel in Triton, validated against SDPA."],["6. Scale it out","TP/EP, disaggregated prefill/decode, KV-aware routing, autoscaling.",["DistServe","Mooncake","DeepSeek inference overview","Dynamo & llm-d docs"],"vLLM on Kubernetes with queue-depth autoscaling and a dashboard."],["7. Frontier","MLA, sparse attention, FP4, long context, agent workloads.",["DeepSeek-V3.2 DSA","FlashAttention-4","HiSparse","Kimi Linear"],"Contribute a non-trivial PR to vLLM or SGLang."]],"projects":[{"name":"llm-serving-bench","url":"https://github.com/Shridhar2104/llm-serving-bench","status":"Harness built · results pending","q":"What does a 7B model actually cost to serve, and can KV-cache arithmetic predict capacity before you rent a GPU?","proves":"Define a workload, measure it at p95, and turn GPU cost into cost per 1M tokens.","stage":3},{"name":"quant-bakeoff","url":"https://github.com/Shridhar2104/quant-bakeoff","status":"Design","q":"FP16 vs FP8 vs AWQ on one GPU: what does each buy in throughput and memory, and what does it cost in accuracy?","proves":"Trade quality against latency and cost with evidence, including the hardware cutoff for FP8.","stage":4},{"name":"paged-attn-triton","url":"https://github.com/Shridhar2104/paged-attn-triton","status":"Design","q":"Write the paged-KV decode kernel that vLLM and SGLang rely on, validate it, and profile achieved HBM bandwidth.","proves":"Understand the memory hierarchy, validate numerics, and attribute speedups to a mechanism.","stage":5},{"name":"vllm-k8s-platform","url":"https://github.com/Shridhar2104/vllm-k8s-platform","status":"Design","q":"Does queue-depth autoscaling beat fixed replicas, and what do cold starts and gateway timeouts really cost?","proves":"Run inference as a platform: GPU scheduling, autoscaling signals, observability, silent-failure detection.","stage":6}],"trends":[["Engines became companies","Inferact (vLLM creators) raised a $150M seed in Jan; RadixArk (SGLang creators) raised $100M in May.","https://techcrunch.com/2026/01/22/inference-startup-inferact-lands-150m-to-commercialize-vLLM"],["The stack hit 1.0","llm-d 1.0 (20 Oct), SGLang v1.0 (4 Dec) and the SGLang Consortium (12 Nov) with NVIDIA, AMD, Google, Meta and others.","https://www.lmsys.org/blog/2026-12-04-sglang-v1"],["Disaggregation is the default","Separate prefill, decode and encoder pools: Dynamo on SageMaker, Cerebras GPU-prefill + WSE-decode, vLLM encoder disaggregation.","https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd"],["FP4 everywhere","NVFP4/MXFP8 weights and KV cache across TRT-LLM, FlashInfer and ThunderKittens; FlashAttention-4 targets Blackwell.","https://www.together.ai/blog/flashattention-4"],["Hardware diversified","vLLM and SGLang on TPU (Oct), AMD MI455X shipping, Rubin in MLPerf v6.1, NVIDIA licensing Groq's LPU tech.","https://developers.googleblog.com/announcing-new-vllm-and-sglang-inference-engines-on-tpu/"],["Agents drive design","KV tiering and offload (LMCache, Mooncake, HiCache), 1M-context agent benchmarks, block-diffusion speculative drafters.","https://inferencex.semianalysis.com"],["Consolidation","TGI in maintenance mode, LoRAX archived, Cloudflare moved from its own Infire engine to SGLang and vLLM.","https://blog.cloudflare.com/open-sourcing-infire/"]]};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('#s1').textContent=D.lib.length;$('#s2').textContent=D.lib.filter(x=>x.c==='Papers').length;
+$('#s1').dataset.n=D.lib.length;$('#s2').dataset.n=D.lib.filter(x=>x.c==='Papers').length;
 $('#proj').innerHTML=D.projects.map(p=>'<a class="card" href="'+p.url+'" target="_blank" rel="noopener"><span class="pill">'+esc(p.status)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.q)+'</p><div class="pr"><b>Proves:</b> '+esc(p.proves)+'</div></a>').join('');
 const find=n=>D.lib.find(x=>x.n.startsWith(n));
 const layers=[['Hardware','Bandwidth decides decode speed',['NVIDIA Blackwell','NVIDIA Vera Rubin','AMD Instinct','Google TPU','AWS Trainium3','Groq','Cerebras']],
@@ -88,4 +247,163 @@ function draw(){const q=$('#q').value.toLowerCase().trim();const r=D.lib.filter(
 $('#cnt').textContent=r.length+' of '+D.lib.length;$('#lib').innerHTML=r.map(x=>'<a class="it" href="'+x.u+'" target="_blank" rel="noopener"><div class="c">'+esc(x.t||x.c)+'</div><div class="n">'+esc(x.n)+'</div><div class="d">'+esc(x.d)+'</div></a>').join('')}
 $('#q').oninput=draw;draw();
 $('#tr').innerHTML=D.trends.map(t=>'<a class="card" href="'+t[2]+'" target="_blank" rel="noopener"><h4>'+esc(t[0])+'</h4><p>'+esc(t[1])+'</p></a>').join('');
+
+/* ================= v2 interactions ================= */
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+const hero=$('#top'),stage=$('#stage');
+
+/* ---- count-up stats ---- */
+document.querySelectorAll('.stats b').forEach(b=>{const n=+(b.dataset.n||b.textContent)||0;if(RM){b.textContent=n;return}
+ const t0=performance.now(),d=1100;(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);b.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f)})(t0)});
+
+/* ---- reactive dot field ---- */
+(function(){const cv=$('#bg'),cx=cv.getContext('2d');let W=0,H=0,dots=[],mx=-1e4,my=-1e4,rip=[],vis=true,raf=0;
+ function size(){const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);dots=[];const g=26;for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g)dots.push({x,y,ox:x,oy:y,vx:0,vy:0});draw()}
+ function draw(){cx.clearRect(0,0,W,H);const now=performance.now();rip=rip.filter(r=>now-r.t<1600);
+  for(const d of dots){let dx=d.x-mx,dy=d.y-my,dist=Math.hypot(dx,dy)||1;
+   if(!RM&&dist<130){const f=(1-dist/130)*1.4;d.vx+=dx/dist*f;d.vy+=dy/dist*f}
+   for(const r of rip){const R=(now-r.t)*0.45,rx=d.x-r.x,ry=d.y-r.y,rd=Math.hypot(rx,ry)||1,w=Math.abs(rd-R);if(w<26){const f=(1-w/26)*2.2*(1-(now-r.t)/1600);d.vx+=rx/rd*f;d.vy+=ry/rd*f}}
+   d.vx+=(d.ox-d.x)*.06;d.vy+=(d.oy-d.y)*.06;d.vx*=.84;d.vy*=.84;d.x+=d.vx;d.y+=d.vy;
+   const g=Math.max(0,1-dist/190),off=Math.min(1,Math.hypot(d.x-d.ox,d.y-d.oy)/10);
+   cx.fillStyle=g>0||off>.05?`rgba(${111+144*off|0},${216-80*off|0},${255-160*off|0},${.12+g*.6+off*.4})`:'rgba(141,155,184,.12)';
+   const s=1.2+g*1.3;cx.fillRect(d.x-s/2,d.y-s/2,s,s)}
+  if(!RM&&vis)raf=requestAnimationFrame(draw)}
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+ hero.addEventListener('pointerleave',()=>{mx=my=-1e4});
+ hero.addEventListener('pointerdown',e=>{if(e.target.closest('.win,a,button,input'))return;const r=hero.getBoundingClientRect();rip.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()})});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis&&!RM)raf=requestAnimationFrame(draw)}).observe(hero);
+ addEventListener('resize',()=>{cancelAnimationFrame(raf);size()});size()})();
+
+/* ---- draggable windows ---- */
+let zTop=5;const wins=[...document.querySelectorAll('.win')];
+function front(w){wins.forEach(x=>x.classList.remove('front'));w.classList.add('front');w.style.zIndex=++zTop}
+const canDrag=()=>innerWidth>980;
+wins.forEach(w=>{const bar=w.querySelector('.bar');
+ w.addEventListener('pointerdown',()=>front(w));
+ bar.addEventListener('pointerdown',e=>{if(!canDrag()||e.button)return;e.preventDefault();
+  const st=stage.getBoundingClientRect(),r=w.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;let lx=e.clientX,vx=0;
+  w.classList.add('drag');bar.setPointerCapture(e.pointerId);
+  const mv=ev=>{let x=ev.clientX-st.left-ox,y=ev.clientY-st.top-oy;
+   x=Math.max(-st.left+8,Math.min(innerWidth-st.left-r.width-8,x));y=Math.max(-st.top-scrollY+70,Math.min(st.height+120,y));
+   vx=vx*.7+(ev.clientX-lx)*.3;lx=ev.clientX;w.style.left=x+'px';w.style.top=y+'px';
+   if(!RM)w.style.transform=`rotate(${Math.max(-5,Math.min(5,vx*.35))}deg) scale(1.015)`};
+  const up=()=>{w.classList.remove('drag');w.style.transform='';bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up)};
+  bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up)});
+ bar.addEventListener('dblclick',()=>{w.style.left=w.style.top='';w.style.transform=''});
+ bar.addEventListener('keydown',e=>{if(!canDrag())return;const k={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!k)return;e.preventDefault();front(w);
+  w.style.left=(w.offsetLeft+k[0])+'px';w.style.top=(w.offsetTop+k[1])+'px'})});
+
+/* ---- paged KV cache simulator (toy) ---- */
+const kv=$('#kv'),N=128,SYS=6,BT=16,tip=$('#tip');
+kv.innerHTML=Array.from({length:N},(_,i)=>'<i class="b" data-i="'+i+'"></i>').join('');
+const cells=[...kv.children],owner=new Array(N).fill(0),kind=new Array(N).fill('');
+const hues=[25,145,270,330,50,0,95,300,170,235,15,120,350,200,60,280];
+const col=id=>'hsl('+hues[id%hues.length]+' 85% 62%)';
+let reqs=new Map(),queue=[],nid=1,prefix=true,users=8,reused=0,sysOn=false,paused=false,hovId=0;
+function paint(i,pop){const c=cells[i],o=owner[i];c.className='b'+(o===-1?' s':o>0?' on '+kind[i]:'')+(o>0&&o===hovId?' mine':'')+(pop&&!RM?' pop':'');c.style.setProperty('--c',o>0?col(o):'')}
+const freeN=()=>owner.reduce((a,o)=>a+(o?0:1),0);
+function take(id,k){const i=owner.indexOf(0);if(i<0)return -1;owner[i]=id;kind[i]=k;paint(i,true);return i}
+function release(r){r.blocks.forEach(i=>{owner[i]=0;kind[i]='';paint(i)});r.blocks=[];reqs.delete(r.id)}
+const newReq=()=>({id:nid++,target:BT*(2+Math.floor(Math.random()*5)),gen:0,blocks:[]});
+function admit(r){const sysNeed=prefix&&!sysOn?SYS:0,need=sysNeed+(prefix?0:SYS)+1;if(freeN()<need)return false;
+ if(sysNeed){for(let k=0;k<SYS;k++)take(-1,'s');sysOn=true}else if(prefix)reused+=SYS*BT;
+ if(!prefix)for(let k=0;k<SYS;k++)r.blocks.push(take(r.id,'p'));
+ r.blocks.push(take(r.id,'d'));r.gen=0;reqs.set(r.id,r);return true}
+function tick(){
+ for(const r of [...reqs.values()]){r.gen+=4;
+  if(r.gen>=r.target){release(r);continue}
+  if(r.gen%BT===0){const i=take(r.id,'d');if(i<0){release(r);r.gen=0;queue.unshift(r)}else r.blocks.push(i)}}
+ while(reqs.size+queue.length<users)queue.push(newReq());
+ while(queue.length&&admit(queue[0]))queue.shift();
+ stats()}
+function stats(){const used=N-freeN(),pct=Math.round(used/N*100);
+ const m=$('#k-mem');m.textContent=pct+'%';m.className=pct>88?'warn':'';const bar=$('#k-bar');bar.style.width=pct+'%';bar.style.background=pct>88?'var(--acc2)':'var(--acc)';
+ $('#k-run').textContent=reqs.size;const w=$('#k-wait');w.textContent=queue.length;w.className=queue.length?'warn':'';
+ const ru=$('#k-reuse');ru.textContent=reused.toLocaleString();ru.className=reused?'good':''}
+function reset(){owner.fill(0);kind.fill('');reqs.clear();queue=[];reused=0;sysOn=false;cells.forEach((_,i)=>paint(i));stats();tick()}
+let timer=0,simVis=true;const run=()=>{clearInterval(timer);if(!paused&&simVis&&!document.hidden)timer=setInterval(tick,RM?700:280)};
+new IntersectionObserver(es=>{simVis=es[0].isIntersecting;run()}).observe(stage);document.addEventListener('visibilitychange',run);
+const us=$('#users');const setF=()=>us.style.setProperty('--f',((us.value-us.min)/(us.max-us.min)*100)+'%');setF();
+us.oninput=()=>{users=+us.value;$('#uv').textContent=users;setF()};
+$('#pfx').onclick=e=>{prefix=!prefix;e.currentTarget.setAttribute('aria-checked',prefix);reset()};
+$('#burst').onclick=()=>{for(let k=0;k<6;k++)queue.push(newReq());tick()};
+$('#pause').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Play':'Pause';e.currentTarget.setAttribute('aria-pressed',paused);run()};
+function hov(id){hovId=id;kv.classList.toggle('hov',id>0);cells.forEach((_,i)=>{if(owner[i]>0)cells[i].classList.toggle('mine',owner[i]===id)})}
+kv.addEventListener('pointerover',e=>{const c=e.target.closest('.b');if(!c)return;const i=+c.dataset.i,o=owner[i];let h;
+ if(o>0){const r=reqs.get(o);hov(o);h='<b>Request #'+o+'</b>'+(r?r.gen+' of '+r.target+' tokens generated · '+r.blocks.length+' blocks, scattered, not contiguous. ':'')+'Click to abort it.'}
+ else{hov(0);h=o===-1?'<b>Shared system prompt</b>Computed once, reused by all '+reqs.size+' running requests.':'<b>Free block</b>Holds 16 tokens of K and V.'}
+ tip.innerHTML=h;const sr=stage.getBoundingClientRect(),cr=c.getBoundingClientRect();
+ tip.style.left=Math.min(sr.width-250,Math.max(0,cr.left-sr.left-110))+'px';tip.style.top=(cr.top-sr.top-tip.offsetHeight-10)+'px';tip.classList.add('show')});
+kv.addEventListener('pointerleave',()=>{tip.classList.remove('show');hov(0)});
+kv.addEventListener('click',e=>{const c=e.target.closest('.b');if(!c)return;const o=owner[+c.dataset.i];if(o>0&&reqs.get(o)){const r=reqs.get(o);r.blocks.forEach(i=>{cells[i].classList.remove('boom');void cells[i].offsetWidth;cells[i].classList.add('boom')});release(r);tip.classList.remove('show');hov(0);stats()}});
+reset();run();
+
+/* ---- streaming chat demo (illustrative timings) ---- */
+const tb=$('#tb'),ask=$('#ask'),meta=$('#tmeta'),flush=$('#flush');let warm=false,busy=false;
+const ANS="Because the KV cache for your system prompt is already on the GPU. The server skips recomputing those 2,000 tokens and starts on your new ones.";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ask.onclick=async()=>{if(busy)return;busy=true;ask.disabled=true;
+ [...tb.querySelectorAll('.sys')].forEach(x=>x.remove());tb.innerHTML="";
+ const u=document.createElement('div');u.className='u';u.textContent='> why is my second message faster?';tb.append(u);
+ const a=document.createElement('div');a.className='a';a.innerHTML='<span class="think">'+(warm?'prefix hit, reading cached KV':'prefilling 2,000 tokens')+'</span>';tb.append(a);
+ const ttft=warm?70+Math.random()*40:520+Math.random()*160;meta.innerHTML='measuring…';
+ await sleep(RM?50:ttft);a.textContent='';const car=document.createElement('span');car.className='car';a.append(car);
+ const words=ANS.split(' '),t0=performance.now();
+ for(const w of words){car.before(w+' ');tb.scrollTop=tb.scrollHeight;await sleep(RM?0:28+Math.random()*30)}
+ car.remove();
+ meta.innerHTML='TTFT <b class="'+(warm?'hit':'miss')+'">'+Math.round(ttft)+' ms</b> · <span class="'+(warm?'hit':'miss')+'">'+(warm?'cache hit':'cache miss')+'</span>';
+ warm=true;ask.textContent='Ask again';flush.hidden=false;busy=false;ask.disabled=false};
+flush.onclick=()=>{warm=false;flush.hidden=true;ask.textContent='Ask';meta.innerHTML='cache cleared · next ask is cold'};
+
+/* ---- nav: progress, active link, command palette ---- */
+const nav=document.querySelector('nav');const pg=document.createElement('div');pg.id='prog';nav.style.position='sticky';nav.append(pg);
+addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const links=[...document.querySelectorAll('nav .links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id],footer[id]').forEach(s=>so.observe(s));
+const nl=nav.querySelector('.links');const wrapR=document.createElement('div');wrapR.className='navr';nl.replaceWith(wrapR);wrapR.append(nl);
+const kb=document.createElement('button');kb.className='kbtn';kb.innerHTML='Search <kbd>'+(isMac?'⌘':'Ctrl ')+'K</kbd>';kb.setAttribute('aria-label','Search the atlas');wrapR.append(kb);
+
+const ck=document.createElement('div');ck.className='cmdk';ck.innerHTML='<div class="ckb" role="dialog" aria-modal="true" aria-label="Search"><input id="ckq" placeholder="Search '+D.lib.length+' resources and sections…" autocomplete="off" role="combobox" aria-controls="ckl" aria-expanded="true"><div id="ckl" role="listbox"></div><div class="ckf"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div>';document.body.append(ck);
+const secs=[['Projects','#projects','What I\'m building'],['Writing','#writing','Long-form explainers'],['Map','#map','The stack on one page'],['Learning path','#path','Seven stages'],['Atlas','#atlas','All resources'],['2026 at a glance','#trends','What changed this year'],['Contact','#contact','Say hi']];
+const ITEMS=[...secs.map(s=>({k:'Go to',n:s[0],d:s[2],u:s[1]})),...D.projects.map(p=>({k:'Project',n:p.name,d:p.q,u:p.url})),...D.lib.map(x=>({k:x.t||x.c,n:x.n,d:x.d,u:x.u}))];
+const q=$('#ckq'),ckl=$('#ckl');let res=[],sel=0,lastF=null;
+const hl=(s,t)=>{s=esc(s);if(!t)return s;const i=s.toLowerCase().indexOf(t);return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+t.length)+'</mark>'+s.slice(i+t.length)};
+function find(){const t=q.value.toLowerCase().trim();
+ res=!t?ITEMS.slice(0,7).concat(ITEMS.filter(x=>/vLLM$|^SGLang$|PagedAttention|FlashInfer/.test(x.n)).slice(0,5)):ITEMS.map(x=>{const n=x.n.toLowerCase(),h=(x.n+' '+x.d+' '+x.k).toLowerCase();const s=n.startsWith(t)?3:n.includes(t)?2:h.includes(t)?1:t.split(/\s+/).every(w=>h.includes(w))?.5:0;return [s,x]}).filter(a=>a[0]).sort((a,b)=>b[0]-a[0]).slice(0,40).map(a=>a[1]);
+ sel=0;ckl.innerHTML=res.length?res.map((x,i)=>'<div class="ck'+(i?'':' sel')+'" role="option" data-i="'+i+'"><span class="k">'+esc(x.k)+'</span><span class="tx"><div class="n">'+hl(x.n,t)+'</div><div class="d">'+esc(x.d)+'</div></span></div>').join(''):'<div class="ck0">Nothing for “'+esc(q.value)+'”. Try “KV”, “Triton” or “Bengaluru”.</div>'}
+function mark(){[...ckl.children].forEach((c,i)=>c.classList.toggle('sel',i===sel));ckl.children[sel]?.scrollIntoView({block:'nearest'})}
+function go(x){if(!x)return;close();if(x.u.startsWith('#'))document.querySelector(x.u).scrollIntoView({behavior:RM?'auto':'smooth'});else window.open(x.u,'_blank','noopener')}
+function open(){lastF=document.activeElement;ck.classList.add('open');q.value='';find();q.focus();setTimeout(()=>q.focus(),30)}
+function close(){ck.classList.remove('open');lastF?.focus?.()}
+kb.onclick=open;q.oninput=find;
+ck.addEventListener('click',e=>{const c=e.target.closest('.ck');if(c)go(res[+c.dataset.i]);else if(e.target===ck)close()});
+ckl.addEventListener('pointermove',e=>{const c=e.target.closest('.ck');if(c&&+c.dataset.i!==sel){sel=+c.dataset.i;mark()}});
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(res.length-1,sel+1);mark();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);mark();e.preventDefault()}else if(e.key==='Enter')go(res[sel]);else if(e.key==='Escape')close()});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ck.classList.contains('open')?close():open()}
+ else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();open()}
+ else if(e.key==='Escape'&&ck.classList.contains('open'))close()});
+
+/* ---- reveal on scroll ---- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('section h2,section .sub,#proj .card,.feat,.layer,.step,#tr .card').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*60)+'ms';ro.observe(el)});
+
+/* ---- tilt + spotlight on project cards ---- */
+if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('#proj .card').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.transform=`perspective(800px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-3px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+ c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+
+/* ---- trace a request through the stack ---- */
+const stk=$('#stack');const tr=document.createElement('div');tr.className='trace';tr.innerHTML='<button class="btn p" id="trb">▶ Trace a request</button><div class="tcap" id="tcap">Follow one chat message from the router down to the GPU and back.</div>';stk.before(tr);
+const L=[...stk.querySelectorAll('.layer')];L.forEach(l=>{const p=document.createElement('i');p.className='pk';l.prepend(p)});
+const idx=n=>L.findIndex(l=>l.querySelector('b').firstChild.textContent.trim().startsWith(n));
+const STEPS=[['Orchestration','The <b>router</b> picks a replica, ideally one that already holds this prompt\'s KV cache.'],['KV / cache','The <b>shared prefix</b> is found in cache, so those tokens skip prefill entirely.'],['Engine','The <b>scheduler</b> slots the request into the running batch and allocates KV pages.'],['Kernels','<b>Attention</b> reads the paged KV blocks; GEMMs push activations through the weights.'],['Hardware','Decode is bound by <b>HBM bandwidth</b>: every token re-reads the weights and the KV cache.'],['Measurement','<b>TTFT</b> and time per output token get recorded. That\'s what the user actually feels.']];
+let tracing=0;const trb=$('#trb'),tcap=$('#tcap');
+trb.onclick=async()=>{if(tracing){tracing=0;return}const me=tracing=Date.now();trb.textContent='■ Stop';stk.classList.add('tracing');
+ for(let k=0;k<STEPS.length&&tracing===me;k++){L.forEach(l=>l.classList.remove('lit'));const i=idx(STEPS[k][0]);if(i>=0)L[i].classList.add('lit');tcap.innerHTML='<span style="color:var(--mut)">'+(k+1)+'/'+STEPS.length+'</span> '+STEPS[k][1];await sleep(RM?1600:2300)}
+ L.forEach(l=>l.classList.remove('lit'));stk.classList.remove('tracing');trb.textContent='▶ Trace again';if(tracing===me)tcap.innerHTML='Done: round trip complete. Hover any chip to see why it matters.';tracing=0};
+})();
 </script></body></html>
