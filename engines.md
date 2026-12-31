@@ -18,6 +18,7 @@
 - [KTransformers](https://github.com/kvcache-ai/ktransformers) — CPU/GPU hybrid inference for huge MoE models on modest hardware.
 - [mistral.rs](https://github.com/EricLBuehler/mistral.rs) — Fast inference engine written in Rust.
 - [Basalt (new, 2026)](https://github.com/jesdga95/basalt) — Local engine tuned for Blackwell consumer/workstation GPUs: NVFP4, DFlash 2 speculative drafting, MoE experts in system RAM.
+- [InferGround (new, 2026)](https://github.com/InferGround/inferground) — Rust and CUDA engine for a single 8x NVIDIA B200 node: each build targets one model on one hardware profile (GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, Hy4 and others). Published benchmarks are the project's own.
 - [Triton Inference Server](https://github.com/triton-inference-server/server) — NVIDIA's general multi-framework model server.
 - [TGI (maintenance mode)](https://github.com/huggingface/text-generation-inference) — Hugging Face's server; in maintenance mode since ~Dec 2025. HF now points to vLLM/SGLang/llama.cpp/MLX.
 
